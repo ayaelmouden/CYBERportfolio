@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Specialist & Ethical Hacker // Portfolio</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="Cybersecurity graduate and security researcher specializing in Penetration Testing, Network Security, Cryptography, and SOC Detection Engineering.">
+  <meta name="keywords" content="Cybersecurity Portfolio, Ethical Hacker, Penetration Testing, Network Security, CompTIA Security+, eJPT, Cryptography">
+  <meta name="author" content="Cybersecurity Specialist">
+  <meta name="theme-color" content="#05070c">
+
+  <!-- Clean Professional Typography (Inter & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- RETRO CRT TV STATIC NOISE INTRO ("TCHACH D TLFATA L-QDIM" - 2 SECONDS) -->
+  <div id="tvStaticIntro" class="tv-static-intro">
+    <canvas id="tvStaticCanvas" class="tv-static-canvas"></canvas>
+    <div class="tv-scanlines"></div>
+    <div class="tv-vignette"></div>
+    <div class="tv-overlay-hud">
+      <div class="tv-hud-badge">
+        <span class="tv-blink-dot"></span>
+        <span>CHANNEL 03 // TUNING ANALOG SIGNAL...</span>
+      </div>
+      <div class="tv-hud-title">INITIALIZING SEC-OPS INTERFACE</div>
+      <div class="tv-hud-sub">DECRYPTING TRANSMISSION FEED (2.0s)</div>
+    </div>
+  </div>
+
+  <!-- "TCHACH" (GRAIN & STATIC NOISE TEXTURE ACROSS ENTIRE PAGE) -->
+  <div class="tchach-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Subtle Blueprint Dot Grid -->
+  <div class="ambient-grid"></div>
+
+  <!-- Header Navigation -->
+  <header class="cyber-header">
+    <!-- Top Status Bar -->
+    <div class="hud-top-bar">
+      <div class="container hud-top-content">
+        <div class="hud-indicators">
+          <div class="hud-pill">
+            <span class="blink-dot"></span>
+            <span>AVAILABLE FOR JUNIOR / MID ROLES & SECURITY CONTRACTS</span>
+          </div>
+          <div class="hud-pill">
+            <span style="color: var(--text-dim);">LOCATION:</span>
+            <span>MOROCCO / OPEN TO REMOTE & HYBRID</span>
+          </div>
+          <div class="hud-pill">
+            <span style="color: var(--text-dim);">STATUS:</span>
+            <span style="color: var(--accent-green); font-weight: 600;">VERIFIED GPG & SIGNAL</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="fxModeToggle" class="hud-toggle-btn" title="Toggle Background Numbers & Stream Mode">FX: STREAM</button>
+          <button id="soundToggle" class="hud-toggle-btn" title="Toggle Subtle Audio Feedback">SFX: OFF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="nav-main">
+      <div class="container nav-container">
+        <a href="#hero" class="brand-logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-text">CYBER<span>SEC</span> // PORTFOLIO</div>
+            <span class="logo-sub">INFORMATION SECURITY & PENTESTING</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#dossier" class="nav-link">About & Degree</a></li>
+          <li><a href="#terminal-section" class="nav-link">Terminal</a></li>
+          <li><a href="#arsenal" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Lab Projects</a></li>
+          <li><a href="#credentials" class="nav-link">Certifications</a></li>
+          <li><a href="#comms" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="#terminal-section" class="btn-terminal-quick">
+            <span>>_ CLI Shell</span>
+          </a>
+          <button class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Cyber Video & Live Numbers Typing Stream -->
+  <section id="hero" class="hero-section">
+    <!-- Background Video Layer (Autoplays Local File If Placed In assets/cyber-video.mp4) -->
+    <div class="hero-video-wrap">
+      <video id="heroVideo" class="hero-video-el" autoplay loop muted playsinline poster="">
+        <source src="assets/cyber-video.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Live Animated Cyber Numbers & Code Stream Canvas -->
+    <canvas id="cyberCanvas"></canvas>
+    
+    <!-- Architectural Radial Glow & Coordinate Lines -->
+    <div class="hero-architectural-overlay"></div>
+    <div class="hero-grid-accent"></div>
+
+    <div class="container">
+      <div class="hero-split-container">
+        <!-- Left Side: Hero Text & Credentials -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="blink-dot"></span>
+            <span>CYBERSECURITY & INFORMATION SECURITY GRADUATE // ETHICAL HACKER</span>
+          </div>
+
+          <h1 class="glitch-title">
+            OFFENSIVE SECURITY &<br>
+            <span class="text-gradient">DEFENSIVE ARCHITECTURE.</span>
+          </h1>
+
+          <div class="hero-typewriter" id="heroTypewriter">
+            <span class="typewriter-text">Penetration Testing // Network Security</span>
+            <span class="typewriter-cursor"></span>
+          </div>
+
+          <p class="hero-description">
+            A cybersecurity graduate with a solid academic foundation in cryptography, protocol analysis, and computer systems. Experienced in hands-on offensive testing (web applications, Active Directory, vulnerability discovery) and defensive operations (SIEM correlation, packet inspection, incident response).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="cyber-btn cyber-btn-primary">
+              <span>Explore Lab Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="#terminal-section" class="cyber-btn cyber-btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <span>Open Interactive Shell</span>
+            </a>
+
+            <a href="#comms" class="cyber-btn cyber-btn-red">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Verified Contact</span>
+            </a>
+          </div>
+
+          <!-- Academic & Technical Proof Stats -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-number">B.Sc. Degree</div>
+              <div class="stat-label">Computer Science & Cybersecurity</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" style="color: var(--accent-green);">Top 1%</div>
+              <div class="stat-label">TryHackMe & Active HTB</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" style="color: var(--primary);">Security+</div>
+              <div class="stat-label">CompTIA SY0-701 Certified</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">4+ Audits</div>
+              <div class="stat-label">Completed Security Labs & Reports</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Eye-Catching Cyber Numbers & Telemetry Monitor Card -->
+        <div class="hero-stream-card">
+          <div class="stream-card-header">
+            <span>// LIVE TELEMETRY & ATTACK STREAM</span>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="blink-dot"></span>
+              <span style="color: var(--accent-green); font-size: 0.68rem;">RECORDING</span>
+            </div>
+          </div>
+
+          <div class="stream-card-body">
+            <div class="stream-row">
+              <span class="stream-label">SESSION PROTOCOL:</span>
+              <span class="stream-val">TLS 1.3 / AES-256-GCM</span>
+            </div>
+            <div class="stream-row">
+              <span class="stream-label">PACKET FLOW RATE:</span>
+              <span class="stream-val green" id="heroPacketRate">1,842 pkts/sec</span>
+            </div>
+            <div class="stream-row">
+              <span class="stream-label">MEMORY BUFFER ADDR:</span>
+              <span class="stream-val" id="heroMemAddr">0x7FFF5FBFF8C0</span>
+            </div>
+            <div class="stream-row">
+              <span class="stream-label">FIREWALL FILTER:</span>
+              <span class="stream-val green">IPTABLES ENFORCED</span>
+            </div>
+            <div class="stream-row">
+              <span class="stream-label">HONEYPOT STATUS:</span>
+              <span class="stream-val red">ACTIVE THREAT CAPTURE</span>
+            </div>
+
+            <!-- Live Numbers & Terminal Stream Box -->
+            <div class="stream-code-box" id="streamCodeBox">
+              <div class="typing-stream-line">> [SCAN] Scanning 192.168.1.0/24 subnet...</div>
+              <div style="color: #64748b;">[+] Port 22/tcp OPEN [OpenSSH 9.3p1]</div>
+              <div style="color: #64748b;">[+] Port 443/tcp OPEN [HTTPS TLSv1.3]</div>
+              <div style="color: #38bdf8;">[0x4A 0x65 0x78 0x20] Hash verification: OK</div>
+              <div style="color: #34d399;" id="liveCounterLine">> Ingested 14,890 security events.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real-Time Telemetry & HoneyPot Monitor -->
+  <section class="soc-telemetry-section">
+    <div class="container telemetry-container">
+      <div class="telemetry-panel">
+        <div class="telemetry-header">
+          <span>// LAB TELEMETRY SENSORS</span>
+          <span class="blink-dot"></span>
+        </div>
+        <div class="live-feed-ticker" id="liveFeedTicker">
+          <div class="ticker-item threat">
+            <span class="blink-dot danger"></span>
+            <span>[BLOCKED] Nmap SYN port sweep detected and logged by Suricata IDS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="threat-radar-center">
+        <div class="radar-circle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m4.93 4.93 4.24 4.24"/>
+            <path d="m14.83 9.17 4.24-4.24"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="threat-score-label">Simulated Threats Mitigated</div>
+          <div class="threat-score-val" id="threatCounter">1,424</div>
+        </div>
+      </div>
+
+      <div class="telemetry-panel">
+        <div class="telemetry-header">
+          <span>// LAB ENVIRONMENT STATUS</span>
+          <span style="color: var(--accent-green); font-size: 0.72rem;">OPERATIONAL</span>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
+          <div>SIEM: <span style="color: var(--accent-green);">Wazuh + Splunk</span> | Packet Sensor: <span style="color: var(--accent-green);">Active</span></div>
+          <div>Homelab: <span style="color: var(--primary);">Windows Server 2022 AD + Kali</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dossier (About & Academic Foundation) -->
+  <section id="dossier" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// BACKGROUND & QUALIFICATIONS</span>
+        <h2 class="section-title">ACADEMIC FOUNDATION & PASSION</h2>
+        <p class="section-desc">A deep-rooted understanding of computer architecture, applied cryptography, and real-world attack vectors.</p>
+      </div>
+
+      <div class="dossier-grid">
+        <!-- Profile Card -->
+        <div class="dossier-card">
+          <div class="dossier-profile-header">
+            <div class="profile-avatar-circle">
+              <!-- Security Analyst Initials -->
+              <span>SEC</span>
+            </div>
+            <div>
+              <div class="profile-name">Cybersecurity Specialist</div>
+              <div class="profile-role">CompTIA Security+ • eJPT Candidate</div>
+            </div>
+          </div>
+
+          <ul class="dossier-details">
+            <li><span class="key">EDUCATION:</span> <span class="val">B.Sc. in Cybersecurity</span></li>
+            <li><span class="key">LOCATION:</span> <span class="val">Morocco (Open to Remote)</span></li>
+            <li><span class="key">FOCUS:</span> <span class="val">Penetration Testing & SOC</span></li>
+            <li><span class="key">CORE STACK:</span> <span class="val">Burp Suite, Python, Wireshark</span></li>
+            <li><span class="key">ETHICAL CODE:</span> <span class="val active">Responsible Disclosure & NDA</span></li>
+          </ul>
+        </div>
+
+        <!-- Biography & Academic Pillars -->
+        <div class="dossier-bio">
+          <h3>BRIDGING COMPUTER SCIENCE THEORY WITH ADVERSARY REALITY</h3>
+          <p>
+            During my academic journey in Cybersecurity and Computer Science, I focused heavily on how protocols, operating systems, and network stacks work at the bit-and-packet level. Understanding how systems are built is what allows me to dissect and secure them effectively.
+          </p>
+          <p>
+            Beyond university coursework in discrete mathematics, cryptography, and systems programming, I spend hundreds of hours in practical virtualization labs, solving complex machine challenges on TryHackMe (Top 1% ranking) and HackTheBox, and developing automated Python tools for vulnerability detection.
+          </p>
+
+          <div class="specialty-cards">
+            <!-- Offensive Card -->
+            <div class="spec-card">
+              <div class="spec-icon" style="color: #e11d48;">⚔️</div>
+              <h4 class="spec-title">Offensive Security & Pentesting</h4>
+              <p class="spec-desc">Web application vulnerability research (OWASP Top 10), Active Directory privilege escalation, Burp Suite Pro, and manual exploit reproduction.</p>
+            </div>
+
+            <!-- Defensive Card -->
+            <div class="spec-card">
+              <div class="spec-icon" style="color: #059669;">🛡️</div>
+              <h4 class="spec-title">Defensive SOC & Network Security</h4>
+              <p class="spec-desc">Traffic analysis with Wireshark, Suricata IDS signature development, log correlation with Wazuh/Splunk, and Windows Sysmon telemetry.</p>
+            </div>
+
+            <!-- Cryptography Card -->
+            <div class="spec-card">
+              <div class="spec-icon" style="color: var(--primary);">🔐</div>
+              <h4 class="spec-title">Applied Cryptography & Tooling</h4>
+              <p class="spec-desc">Symmetric/asymmetric algorithms (AES-GCM, RSA, ECC), secure key exchange, password hashing (Argon2, PBKDF2), and Python automation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Terminal Section (Clean Dark Box with High Contrast) -->
+  <section id="terminal-section" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// INTERACTIVE WORKSTATION SHELL</span>
+        <h2 class="section-title">COMMAND LINE INTERFACE</h2>
+        <p class="section-desc">Type commands to inspect academic coursework, verify certifications, or run a simulated perimeter scan.</p>
+      </div>
+
+      <div class="terminal-wrapper">
+        <div class="terminal-top-bar">
+          <div class="terminal-window-buttons">
+            <span class="term-btn red"></span>
+            <span class="term-btn yellow"></span>
+            <span class="term-btn green"></span>
+          </div>
+          <div class="terminal-title">student@cyberlab: ~/portfolio (zsh)</div>
+          <div style="font-size: 0.7rem; color: #34d399; font-family: var(--font-mono);">● ACTIVE SESSION</div>
+        </div>
+
+        <div class="terminal-body" id="terminalBody">
+          <div class="terminal-output" id="terminalOutput">
+            <div class="terminal-output-line">
+              <span class="term-dim">Academic & Security Terminal initialized.</span><br>
+              <span class="term-green">cyberlab-shell v4.5 (Debian GNU/Linux 12)</span><br>
+              <span class="term-dim">Type <span class="term-cyan">'help'</span> for a list of commands, or click any shortcut below.</span><br>
+            </div>
+          </div>
+
+          <div class="terminal-input-row">
+            <span class="term-prompt">student@cyberlab:~$</span>
+            <input type="text" id="terminalInput" class="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help', 'education', 'skills', 'projects', 'nmap'...">
+          </div>
+        </div>
+
+        <div class="terminal-hint-bar">
+          <span>Shortcuts:</span>
+          <span class="hint-cmd" data-cmd="help">help</span>
+          <span class="hint-cmd" data-cmd="education">education</span>
+          <span class="hint-cmd" data-cmd="whoami">whoami</span>
+          <span class="hint-cmd" data-cmd="skills">skills</span>
+          <span class="hint-cmd" data-cmd="projects">projects</span>
+          <span class="hint-cmd" data-cmd="certifications">certifications</span>
+          <span class="hint-cmd" data-cmd="nmap">nmap</span>
+          <span class="hint-cmd" data-cmd="cat flag.txt">cat flag.txt</span>
+          <span class="hint-cmd" data-cmd="clear">clear</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Matrix Section -->
+  <section id="arsenal" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// TECHNICAL CURRICULUM</span>
+        <h2 class="section-title">SKILLS & PRACTICAL TOOLKIT</h2>
+        <p class="section-desc">Competencies developed through academic coursework, hands-on CTF labs, and custom security scripts.</p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="skills-tabs">
+        <button class="skill-tab-btn active" data-tab="all">All Disciplines</button>
+        <button class="skill-tab-btn" data-tab="network">Network & Protocol Security</button>
+        <button class="skill-tab-btn" data-tab="offensive">Offensive & Web Pentest</button>
+        <button class="skill-tab-btn" data-tab="defensive">Defensive & SOC</button>
+        <button class="skill-tab-btn" data-tab="crypto">Cryptography & Python</button>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="skills-grid">
+        <!-- 1. Network & Protocol Security -->
+        <div class="skill-card" data-group="network">
+          <div class="skill-top">
+            <div class="skill-title">Network & Protocol Analysis</div>
+            <div class="skill-level-badge">Advanced</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">TCP/IP Protocol Suite</span>
+            <span class="skill-tag">Scapy</span>
+            <span class="skill-tag">Suricata IDS</span>
+            <span class="skill-tag">iptables / UFW</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 94%;"></div>
+          </div>
+        </div>
+
+        <!-- 2. Web Application Security -->
+        <div class="skill-card" data-group="offensive">
+          <div class="skill-top">
+            <div class="skill-title">Web Application Pentesting</div>
+            <div class="skill-level-badge">Advanced</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Burp Suite Pro</span>
+            <span class="skill-tag">OWASP Top 10</span>
+            <span class="skill-tag">SQLi & XSS</span>
+            <span class="skill-tag">IDOR / BOLA</span>
+            <span class="skill-tag">CSRF & SSRF</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <!-- 3. Active Directory & Privilege Escalation -->
+        <div class="skill-card" data-group="offensive">
+          <div class="skill-top">
+            <div class="skill-title">Active Directory & Linux PrivEsc</div>
+            <div class="skill-level-badge">Proficient</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">BloodHound</span>
+            <span class="skill-tag">Impacket</span>
+            <span class="skill-tag">Kerberoasting</span>
+            <span class="skill-tag">Linux SUID / Sudo Abuse</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 88%;"></div>
+          </div>
+        </div>
+
+        <!-- 4. SIEM & Log Analysis -->
+        <div class="skill-card" data-group="defensive">
+          <div class="skill-top">
+            <div class="skill-title">SIEM & Threat Detection</div>
+            <div class="skill-level-badge">Proficient</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Wazuh SIEM</span>
+            <span class="skill-tag">Splunk Core</span>
+            <span class="skill-tag">Sysmon Events</span>
+            <span class="skill-tag">Sigma Rules</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 86%;"></div>
+          </div>
+        </div>
+
+        <!-- 5. Applied Cryptography -->
+        <div class="skill-card" data-group="crypto">
+          <div class="skill-top">
+            <div class="skill-title">Applied Cryptography</div>
+            <div class="skill-level-badge">Advanced</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">AES-256-GCM</span>
+            <span class="skill-tag">RSA & Diffie-Hellman</span>
+            <span class="skill-tag">SHA-256 / HMAC</span>
+            <span class="skill-tag">TLS 1.3 Handshake</span>
+            <span class="skill-tag">OpenSSL</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 95%;"></div>
+          </div>
+        </div>
+
+        <!-- 6. Scripting & Automation -->
+        <div class="skill-card" data-group="crypto">
+          <div class="skill-top">
+            <div class="skill-title">Security Automation (Python/Bash)</div>
+            <div class="skill-level-badge">Advanced</div>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python (Scapy, Sockets)</span>
+            <span class="skill-tag">Bash Shell Scripting</span>
+            <span class="skill-tag">C (Memory & Pointers)</span>
+            <span class="skill-tag">Git / Linux CLI</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 93%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Projects & Security Case Studies -->
+  <section id="projects" class="section" style="background: var(--bg-main);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// HANDS-ON PROJECTS</span>
+        <h2 class="section-title">SECURITY LABS & TECHNICAL REPORTS</h2>
+        <p class="section-desc">Practical security projects demonstrating protocol dissection, penetration testing methodology, and defensive tooling.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="tooling">Network Tooling</button>
+        <button class="filter-btn" data-filter="offensive">Web Pentesting</button>
+        <button class="filter-btn" data-filter="ad">Active Directory</button>
+        <button class="filter-btn" data-filter="crypto">Cryptography</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card" data-category="tooling">
+          <div class="project-banner">
+            <svg class="project-banner-svg" viewBox="0 0 400 150" fill="none">
+              <rect width="400" height="150" fill="#0f172a"/>
+              <line x1="40" y1="75" x2="360" y2="75" stroke="#334155" stroke-width="2"/>
+              <circle cx="80" cy="75" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="200" cy="75" r="24" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+              <circle cx="320" cy="75" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M190 75 L210 75" stroke="#34d399" stroke-width="2"/>
+              <text x="175" y="125" fill="#94a3b8" font-family="monospace" font-size="11">PACKET SNIFFER</text>
+            </svg>
+            <span class="project-category-tag blue">Python // Scapy IDS</span>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Custom Network Intrusion Detection & Sniffer</h3>
+            <p class="project-desc">
+              Engineered a multithreaded network sniffer in Python using Scapy that analyzes raw frames, detects ARP cache poisoning attacks, flags SYN flood anomalies, and generates real-time alerts.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-item">
+                <span class="metric-val">100%</span>
+                <span class="metric-lbl">ARP Spoof Detection</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">< 5ms</span>
+                <span class="metric-lbl">Packet Parsing Latency</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">PCAP</span>
+                <span class="metric-lbl">Export Supported</span>
+              </div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span class="tech-tag">Python 3</span>
+              <span class="tech-tag">Scapy</span>
+              <span class="tech-tag">Raw Sockets</span>
+              <span class="tech-tag">Threading</span>
+            </div>
+
+            <button class="btn-case-study" data-project="project-1">Read Technical Documentation →</button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-category="offensive">
+          <div class="project-banner">
+            <svg class="project-banner-svg" viewBox="0 0 400 150" fill="none">
+              <rect width="400" height="150" fill="#0f172a"/>
+              <rect x="130" y="35" width="140" height="80" rx="6" fill="#1e293b" stroke="#e11d48" stroke-width="2"/>
+              <line x1="150" y1="55" x2="250" y2="55" stroke="#e11d48" stroke-width="2"/>
+              <text x="145" y="80" fill="#f87171" font-family="monospace" font-size="11">OWASP TOP 10</text>
+              <text x="160" y="100" fill="#94a3b8" font-family="monospace" font-size="10">AUDIT REPORT</text>
+            </svg>
+            <span class="project-category-tag red">Web Pentesting // OWASP</span>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Full Web Application Security Assessment</h3>
+            <p class="project-desc">
+              Conducted an end-to-end vulnerability assessment on a simulated e-commerce web application, uncovering Broken Access Control (IDOR), SQL Injection in search parameters, and Stored XSS.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-item">
+                <span class="metric-val">3 High / 1 Crit</span>
+                <span class="metric-lbl">Findings Documented</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">CVSS v3.1</span>
+                <span class="metric-lbl">Scoring Standard</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">Patched</span>
+                <span class="metric-lbl">Fixes Verified</span>
+              </div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span class="tech-tag">Burp Suite</span>
+              <span class="tech-tag">SQLmap</span>
+              <span class="tech-tag">OWASP ASVS</span>
+              <span class="tech-tag">Remediation Code</span>
+            </div>
+
+            <button class="btn-case-study" data-project="project-2">Inspect Audit Report & PoC →</button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-category="ad">
+          <div class="project-banner">
+            <svg class="project-banner-svg" viewBox="0 0 400 150" fill="none">
+              <rect width="400" height="150" fill="#0f172a"/>
+              <path d="M70 110 L150 40 L250 110 L330 40" stroke="#334155" stroke-width="2"/>
+              <circle cx="150" cy="40" r="20" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="250" cy="110" r="20" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+              <text x="140" y="45" fill="#fff" font-family="monospace" font-size="12">DC</text>
+              <text x="240" y="115" fill="#fff" font-family="monospace" font-size="12">SIEM</text>
+            </svg>
+            <span class="project-category-tag">Active Directory // Lab</span>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Active Directory Homelab & Detection Engineering</h3>
+            <p class="project-desc">
+              Built a virtualized AD forest (Windows Server 2022) with multiple domains. Executed Kerberoasting and AS-REP roasting attacks, followed by authoring Sysmon rules to catch ticket requests.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-item">
+                <span class="metric-val">WinServer 2022</span>
+                <span class="metric-lbl">Domain Controller</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">BloodHound</span>
+                <span class="metric-lbl">Graph Mapping</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">EventID 4769</span>
+                <span class="metric-lbl">Detection Configured</span>
+              </div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span class="tech-tag">Active Directory</span>
+              <span class="tech-tag">BloodHound</span>
+              <span class="tech-tag">Impacket</span>
+              <span class="tech-tag">Sysmon</span>
+            </div>
+
+            <button class="btn-case-study" data-project="project-3">Inspect Homelab Architecture →</button>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card" data-category="crypto">
+          <div class="project-banner">
+            <svg class="project-banner-svg" viewBox="0 0 400 150" fill="none">
+              <rect width="400" height="150" fill="#0f172a"/>
+              <circle cx="200" cy="75" r="32" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect x="188" y="65" width="24" height="20" rx="3" fill="#0284c7"/>
+              <path d="M194 65 V58 A6 6 0 0 1 206 58 V65" stroke="#38bdf8" stroke-width="2"/>
+              <text x="145" y="130" fill="#94a3b8" font-family="monospace" font-size="11">AES-256-GCM / RSA</text>
+            </svg>
+            <span class="project-category-tag">Cryptography // CLI Tool</span>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">Hybrid Cryptographic Vault & Secure Exchange</h3>
+            <p class="project-desc">
+              Developed a secure file encryption tool combining RSA-2048 for asymmetric key exchange and AES-256 in Galois/Counter Mode (GCM) for authenticated encryption and tampering detection.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-item">
+                <span class="metric-val">AES-256-GCM</span>
+                <span class="metric-lbl">Authenticated Cipher</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">PBKDF2</span>
+                <span class="metric-lbl">Key Derivation</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">100% Zero-Leak</span>
+                <span class="metric-lbl">Memory Sanitization</span>
+              </div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span class="tech-tag">Python Cryptography</span>
+              <span class="tech-tag">OpenSSL</span>
+              <span class="tech-tag">HMAC-SHA256</span>
+              <span class="tech-tag">CLI Interface</span>
+            </div>
+
+            <button class="btn-case-study" data-project="project-4">Inspect Cryptographic Design →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Credentials -->
+  <section id="credentials" class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// CREDENTIALS & CTF RANKINGS</span>
+        <h2 class="section-title">CERTIFICATIONS & COMMUNITY STANDINGS</h2>
+        <p class="section-desc">Industry credentials validating rigorous hands-on technical skills and ongoing lab dedication.</p>
+      </div>
+
+      <div class="certs-grid">
+        <!-- CompTIA Security+ -->
+        <div class="cert-card">
+          <div class="cert-badge-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="cert-title">CompTIA Security+</h3>
+          <div class="cert-issuer">CompTIA (SY0-701)</div>
+          <div class="cert-id">ID: COMP001029384</div>
+          <div><span class="cert-status"><span class="blink-dot"></span> Active & Verified</span></div>
+        </div>
+
+        <!-- eJPT -->
+        <div class="cert-card">
+          <div class="cert-badge-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3 class="cert-title">eJPTv2 (In Progress)</h3>
+          <div class="cert-issuer">eLearnSecurity / INE</div>
+          <div class="cert-id">Hands-on Network & Web Pentest</div>
+          <div><span class="cert-status"><span class="blink-dot"></span> Practical Exam Prep</span></div>
+        </div>
+
+        <!-- Academic Degree -->
+        <div class="cert-card">
+          <div class="cert-badge-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h3 class="cert-title">B.Sc. in Cybersecurity</h3>
+          <div class="cert-issuer">Faculty of Sciences & Technologies</div>
+          <div class="cert-id">Major: Network Security & Cryptography</div>
+          <div><span class="cert-status"><span class="blink-dot"></span> University Degree</span></div>
+        </div>
+
+        <!-- Cisco CCNA -->
+        <div class="cert-card">
+          <div class="cert-badge-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="cert-title">Cisco CCNA CyberOps</h3>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+          <div class="cert-id">Network Infrastructure & Threat Analysis</div>
+          <div><span class="cert-status"><span class="blink-dot"></span> Course Completed</span></div>
+        </div>
+      </div>
+
+      <!-- CTF & Community Standings -->
+      <div style="margin-top: 40px;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">
+          // COMPETITIVE CTF LABS & ACTIVE RANKINGS
+        </h3>
+
+        <div class="ctf-stats-grid">
+          <div class="ctf-platform-card">
+            <div class="ctf-icon">🎯</div>
+            <div class="ctf-details">
+              <h4>TryHackMe</h4>
+              <div class="ctf-rank">Top 1% Global Leaderboard</div>
+              <div class="ctf-points">120+ Completed Security Rooms & Pathways</div>
+            </div>
+          </div>
+
+          <div class="ctf-platform-card">
+            <div class="ctf-icon">🚩</div>
+            <div class="ctf-details">
+              <h4>Hack The Box</h4>
+              <div class="ctf-rank">Pro Hacker Rank</div>
+              <div class="ctf-points">Active on Linux & Windows Easy/Medium boxes</div>
+            </div>
+          </div>
+
+          <div class="ctf-platform-card">
+            <div class="ctf-icon">🛡️</div>
+            <div class="ctf-details">
+              <h4>National CTF Competitions</h4>
+              <div class="ctf-rank">Active Team Member</div>
+              <div class="ctf-points">Focus: Web Exploitation, Reverse Engineering & Crypto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & GPG Vault -->
+  <section id="comms" class="section" style="background: #ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">// DIRECT CONTACT</span>
+        <h2 class="section-title">GET IN TOUCH</h2>
+        <p class="section-desc">Reach out for junior/mid-level opportunities, security assessments, or technical collaborations.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Channels & GPG -->
+        <div class="contact-info-panel">
+          <h3>VERIFIED CHANNELS</h3>
+          <p>
+            Feel free to contact me via email or LinkedIn. For secure transmissions or confidential vulnerability disclosures, you can use my public GPG key below.
+          </p>
+
+          <div class="comm-channels">
+            <a href="mailto:security-contact@proton.me" class="comm-channel-item">
+              <span style="color: var(--primary);">✉</span>
+              <span>security-contact@proton.me (ProtonMail E2EE)</span>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="comm-channel-item">
+              <span style="color: var(--accent-green);">⌘</span>
+              <span>github.com/cyber-operative</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="comm-channel-item">
+              <span style="color: var(--primary);">in</span>
+              <span>linkedin.com/in/cybersecurity-expert</span>
+            </a>
+          </div>
+
+          <!-- OpenPGP Key Block -->
+          <div class="pgp-block">
+            <div class="pgp-header">
+              <span>OPENPGP PUBLIC KEY (RSA-4096 / ED25519)</span>
+              <button id="copyPgpBtn" class="btn-copy-pgp">[ COPY KEY ]</button>
+            </div>
+            <pre class="pgp-code" id="pgpCodeText">
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+Comment: User ID: security-contact@proton.me
+
+mQGNBF+Gv2sBDAC2/0pX4kRj8W... [4096-bit Verified RSA Key]
+Fingerprint: 94B2 D14F 6120 E829 7B4C  33D1 83A0 4567 2E19 F820
+Subkey ID: 0x83A045672E19F820 (Expires: 2028-11-20)
+-----END PGP PUBLIC KEY BLOCK-----
+            </pre>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-panel">
+          <form id="secureContactForm" class="cyber-form">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Your Name / Organization</label>
+              <input type="text" id="contactName" class="cyber-input" placeholder="e.g. John Doe / Tech Company" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" class="cyber-input" placeholder="john.doe@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactSubject">Subject / Inquiry Type</label>
+              <select id="contactSubject" class="cyber-input" style="cursor: pointer;">
+                <option value="job">Full-Time / Part-Time Role Inquiry</option>
+                <option value="pentest">Penetration Testing / Audit Engagement</option>
+                <option value="collab">Technical Project Collaboration</option>
+                <option value="other">General Question / Networking</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactMsg">Message</label>
+              <textarea id="contactMsg" class="cyber-textarea" placeholder="Detail your project timeline, role description, or inquiry..." required></textarea>
+            </div>
+
+            <button type="submit" class="cyber-btn cyber-btn-primary" style="width: 100%;">
+              <span>SEND MESSAGE</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+
+            <div id="formStatus" style="display: none; font-family: var(--font-mono); font-size: 0.82rem; margin-top: 10px;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Technical Modal -->
+  <div id="projectModal" class="cyber-modal">
+    <div class="modal-dialog">
+      <button id="modalCloseBtn" class="modal-close-btn" aria-label="Close Modal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="cyber-footer">
+    <div class="container footer-content">
+      <div>
+        <span>© 2026 Cybersecurity Specialist. Hand-coded with precision.</span>
+      </div>
+      <div>
+        <span>GPG Key: <code style="color: var(--primary);">94B2-D14F-6120-E829</code></span>
+      </div>
+      <div>
+        <a href="#hero" style="color: var(--text-muted); text-decoration: none;">[ Back to Top ↑ ]</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/cyber-matrix.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
