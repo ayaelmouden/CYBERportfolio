@@ -17,6 +17,7 @@ class CyberCanvas {
     this.nodes = [];
     this.packets = [];
     this.streamColumns = [];
+    this.mode = 'mesh';
     this.glitchAlerts = [
       'CRITICAL: CVE-2024-30078 DETECTED',
       '[URGENT] UNAUTHORIZED PRIVILEGE ESCALATION',
@@ -88,6 +89,13 @@ class CyberCanvas {
     this.width = this.canvas.width = window.innerWidth;
     this.height = this.canvas.height = this.canvas.parentElement ? this.canvas.parentElement.offsetHeight : window.innerHeight;
     this.initStreams();
+    if (this.nodes.length === 0) {
+      this.initNodes();
+    }
+  }
+
+  setMode(newMode) {
+    this.mode = newMode === 'matrix' ? 'matrix' : 'mesh';
   }
 
   initNodes() {
@@ -187,17 +195,18 @@ class CyberCanvas {
     ctx.fillRect(0, this.scanlineY - 30, this.width, 30);
 
     // 3. Render Streaming Numbers, Hex & Red Urgent Alerts
+    const streamSpeedFactor = this.mode === 'matrix' ? 2.1 : 1;
     ctx.font = '11.5px "JetBrains Mono", Consolas, monospace';
     for (let s = 0; s < this.streamColumns.length; s++) {
       const col = this.streamColumns[s];
-      col.y += col.speed;
+      col.y += col.speed * streamSpeedFactor;
       if (col.y > this.height + 30) {
         col.y = -25;
         col.token = this.streamTokens[Math.floor(Math.random() * this.streamTokens.length)];
       }
 
       ctx.save();
-      ctx.globalAlpha = col.opacity;
+      ctx.globalAlpha = this.mode === 'matrix' ? Math.min(0.85, col.opacity * 1.45) : col.opacity;
       ctx.fillStyle = col.token.color;
       if (col.token.bold) {
         ctx.font = 'bold 12px "JetBrains Mono", monospace';
@@ -208,7 +217,7 @@ class CyberCanvas {
       ctx.restore();
 
       // Trailing subtle cyber binary byte
-      ctx.fillStyle = 'rgba(71, 85, 105, 0.35)';
+      ctx.fillStyle = this.mode === 'matrix' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(71, 85, 105, 0.35)';
       ctx.fillText(col.binaryLag, col.x + 6, col.y - 16);
     }
 
