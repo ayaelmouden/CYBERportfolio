@@ -172,30 +172,226 @@ class TypeWriter {
 }
 
 // ==========================================
-// 4. Hero Numbers & Telemetry Stream Engine
+// 4. Live Hacker Exploit Console & Breach Simulation
+// Simulates real-time code injection, CVE weaponization, red alerts & root shell
 // ==========================================
-function initHeroStreamCard() {
-  const packetRateEl = document.getElementById('heroPacketRate');
-  const memAddrEl = document.getElementById('heroMemAddr');
-  const counterLineEl = document.getElementById('liveCounterLine');
-  if (!packetRateEl) return;
+function initHackerConsole() {
+  const consoleBody = document.getElementById('hackerConsoleBody');
+  const btnRestart = document.getElementById('btnRestartExploit');
+  const hudTargetIp = document.getElementById('hudTargetIp');
+  const hudBufferAddr = document.getElementById('hudBufferAddr');
+  const hudPrivLevel = document.getElementById('hudPrivLevel');
 
-  const hexAddrs = ['0x7FFF5FBFF8C0', '0x7FFF5FBFF8E8', '0x004012A0', '0x004018F0', '0x7FFF5FC00010'];
-  let eventCounter = 14890;
+  if (!consoleBody) return;
 
-  setInterval(() => {
-    // Dynamic packet rate
-    const rate = Math.floor(1720 + Math.random() * 420);
-    packetRateEl.textContent = `${rate.toLocaleString()} pkts/sec`;
+  let currentTimer = null;
+  let isRunning = false;
 
-    // Dynamic memory buffer hex address
-    const addr = hexAddrs[Math.floor(Math.random() * hexAddrs.length)];
-    if (memAddrEl) memAddrEl.textContent = addr;
+  const hexBuffers = ['0x7FFF5FBFF8C0', '0x7FFF5FBFF910', '0x7FFF5FBFFA40', '0x004018A0', '0x7FFF5FC00200'];
 
-    // Dynamic ingested events count
-    eventCounter += Math.floor(Math.random() * 7) + 1;
-    if (counterLineEl) counterLineEl.textContent = `> Ingested ${eventCounter.toLocaleString()} security events.`;
-  }, 1500);
+  // Realistic exploit stages sequence
+  const exploitStages = [
+    {
+      type: 'command',
+      prompt: 'root@shadow-kali:~/recon# ',
+      text: 'nmap -sV -sC -Pn -p 80,443,445 10.10.11.42',
+      speed: 28,
+      postDelay: 350
+    },
+    {
+      type: 'output',
+      lines: [
+        { text: '[+] Starting Nmap 7.94 scan at target 10.10.11.42...', cls: 'cyan-cmd' },
+        { text: '[+] 80/tcp   OPEN  nginx/1.24.0 (Ubuntu)', cls: '' },
+        { text: '[+] 443/tcp  OPEN  ssl/https (TLS 1.3)', cls: '' },
+        { text: '[+] 445/tcp  OPEN  Microsoft-DS Windows Server 2022', cls: '' },
+        { text: '[!] CRITICAL VULNERABILITY DETECTED: CVE-2024-30078 [URGENT]', cls: 'red-urgent' }
+      ],
+      postDelay: 700
+    },
+    {
+      type: 'command',
+      prompt: 'root@shadow-kali:~/exploits# ',
+      text: 'python3 weaponize_cve.py -t 10.10.11.42 --payload win64_rev_tcp',
+      speed: 25,
+      postDelay: 350
+    },
+    {
+      type: 'output',
+      lines: [
+        { text: '[*] Packaging exploit buffer (512 bytes shellcode)...', cls: 'cyan-cmd' },
+        { text: '0000: 48 31 C0 48 89 C2 48 89 C1 49 C7 C2 00 00 00 00  H1.H..H..I......', cls: '' },
+        { text: '0010: 48 89 44 24 20 48 8D 4C 24 20 49 89 CA 48 31 D2  H.D$ H.L$ I..H1.', cls: '' },
+        { text: '[!] CRITICAL ERROR: EDR HOOK DETECTED AT NtAllocateVirtualMemory', cls: 'red-urgent' },
+        { text: '[*] Evading Defender: Unhooking NTDLL via Hell\'s Gate Direct Syscall (0x18)...', cls: 'amber-warn' },
+        { text: '[✓] SUCCESS: EDR Bypassed. Staged payload delivered to 0x7FFF5FBFF8C0', cls: 'green-success' }
+      ],
+      postDelay: 800
+    },
+    {
+      type: 'command',
+      prompt: 'root@shadow-kali:~/exploits# ',
+      text: 'nc -lvnp 4444',
+      speed: 30,
+      postDelay: 350
+    },
+    {
+      type: 'output',
+      lines: [
+        { text: '[*] Listening on [0.0.0.0] (family 0, port 4444)...', cls: 'cyan-cmd' },
+        { text: '[+] Connection received from 10.10.11.42:49821 [ESTABLISHED]', cls: 'green-success' },
+        { text: 'Microsoft Windows [Version 10.0.20348.1] (c) Corporation. All rights reserved.', cls: '' },
+        { text: 'C:\\Windows\\System32> whoami', cls: 'cyan-cmd' },
+        { text: 'nt authority\\system', cls: 'green-success' },
+        { text: '[!] URGENT ALERT: SYSTEM COMPROMISED // PRIVILEGE LEVEL: ROOT/SYSTEM', cls: 'red-urgent' }
+      ],
+      postDelay: 900
+    },
+    {
+      type: 'command',
+      prompt: 'C:\\Windows\\System32> ',
+      text: 'secretsdump.py CORP.LOCAL/Administrator@10.10.11.42',
+      speed: 25,
+      postDelay: 400
+    },
+    {
+      type: 'output',
+      lines: [
+        { text: '[*] Dumping Domain Controller NTDS.dit hashes...', cls: 'cyan-cmd' },
+        { text: '[+] Administrator:500:aad3b435b51404eeaad3...:31d6cfe0d16ae931b...::: [PWNED]', cls: 'green-success' },
+        { text: '[✓] EXPLOITATION COMPLETE: FULL ACTIVE DIRECTORY DOMAIN COMPROMISE', cls: 'green-success' }
+      ],
+      postDelay: 3600
+    }
+  ];
+
+  function runSimulation() {
+    clearTimeout(currentTimer);
+    consoleBody.innerHTML = '';
+    isRunning = true;
+
+    if (hudPrivLevel) {
+      hudPrivLevel.textContent = 'RESTRICTED USER';
+      hudPrivLevel.style.color = '#38bdf8';
+    }
+    if (hudBufferAddr) {
+      hudBufferAddr.textContent = hexBuffers[0];
+    }
+
+    let stageIdx = 0;
+
+    function nextStage() {
+      if (stageIdx >= exploitStages.length) {
+        // Pulse completed banner, then loop
+        const loopNotice = document.createElement('div');
+        loopNotice.className = 'console-line cyan-cmd';
+        loopNotice.style.opacity = '0.8';
+        loopNotice.style.marginTop = '10px';
+        loopNotice.innerHTML = `[⚡] Exploit cycle complete. Resetting simulation in 3s...`;
+        consoleBody.appendChild(loopNotice);
+        consoleBody.scrollTop = consoleBody.scrollHeight;
+
+        currentTimer = setTimeout(() => {
+          runSimulation();
+        }, 3200);
+        return;
+      }
+
+      const stage = exploitStages[stageIdx++];
+
+      if (stage.type === 'command') {
+        typeCommand(stage.prompt, stage.text, stage.speed, () => {
+          currentTimer = setTimeout(nextStage, stage.postDelay);
+        });
+      } else if (stage.type === 'output') {
+        renderOutputLines(stage.lines, () => {
+          // Update HUD dynamically
+          if (stageIdx >= 4 && hudBufferAddr) {
+            hudBufferAddr.textContent = hexBuffers[Math.floor(Math.random() * hexBuffers.length)];
+          }
+          if (stageIdx >= 6 && hudPrivLevel) {
+            hudPrivLevel.textContent = 'SYSTEM [ROOT]';
+            hudPrivLevel.style.color = '#ff1e56';
+          }
+          currentTimer = setTimeout(nextStage, stage.postDelay);
+        });
+      }
+    }
+
+    nextStage();
+  }
+
+  function typeCommand(promptText, cmdText, charSpeed, callback) {
+    const lineEl = document.createElement('div');
+    lineEl.className = 'console-line';
+    
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'cyan-cmd';
+    promptSpan.textContent = promptText;
+    lineEl.appendChild(promptSpan);
+
+    const cmdSpan = document.createElement('span');
+    lineEl.appendChild(cmdSpan);
+
+    const cursorSpan = document.createElement('span');
+    cursorSpan.className = 'typewriter-cursor';
+    cursorSpan.style.width = '6px';
+    cursorSpan.style.height = '12px';
+    cursorSpan.style.marginLeft = '2px';
+    lineEl.appendChild(cursorSpan);
+
+    consoleBody.appendChild(lineEl);
+    consoleBody.scrollTop = consoleBody.scrollHeight;
+
+    let charIdx = 0;
+    function typeChar() {
+      if (charIdx < cmdText.length) {
+        cmdSpan.textContent += cmdText[charIdx++];
+        consoleBody.scrollTop = consoleBody.scrollHeight;
+        if (window.soundFX && window.soundFX.enabled && Math.random() > 0.6) {
+          window.soundFX.playKey();
+        }
+        currentTimer = setTimeout(typeChar, charSpeed + Math.random() * 15);
+      } else {
+        cursorSpan.remove();
+        if (callback) callback();
+      }
+    }
+    typeChar();
+  }
+
+  function renderOutputLines(lines, callback) {
+    let lineIdx = 0;
+    function outputNext() {
+      if (lineIdx < lines.length) {
+        const item = lines[lineIdx++];
+        const el = document.createElement('div');
+        el.className = `console-line ${item.cls}`;
+        el.innerHTML = item.text;
+        consoleBody.appendChild(el);
+        consoleBody.scrollTop = consoleBody.scrollHeight;
+
+        if (item.cls.includes('red-urgent') && window.soundFX && window.soundFX.enabled) {
+          window.soundFX.playBeep(450, 0.08);
+        }
+
+        currentTimer = setTimeout(outputNext, 90 + Math.random() * 60);
+      } else {
+        if (callback) callback();
+      }
+    }
+    outputNext();
+  }
+
+  // Hook button
+  if (btnRestart) {
+    btnRestart.addEventListener('click', () => {
+      if (window.soundFX) window.soundFX.playClick();
+      runSimulation();
+    });
+  }
+
+  runSimulation();
 }
 
 // ==========================================
@@ -568,14 +764,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const typeElement = document.getElementById('heroTypewriter');
   if (typeElement) {
     new TypeWriter(typeElement, [
-      "Penetration Testing // Network Security",
-      "Web Vulnerability Research (OWASP Top 10)",
+      "Penetration Testing // Offensive Security",
+      "Active Directory Adversary Simulation",
+      "Exploit Development & EDR Evasion",
+      "Zero-Day Analysis & Vulnerability Research",
       "Applied Cryptography & Python Tooling",
       "SOC Detection Engineering & SIEM Rules"
-    ], 2200);
+    ], 2100);
   }
 
-  initHeroStreamCard();
+  initHackerConsole();
   initBackgroundControls();
   initThreatFeed();
   initProjectModals();

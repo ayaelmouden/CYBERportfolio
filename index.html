@@ -125,6 +125,13 @@
       <div class="hero-split-container">
         <!-- Left Side: Hero Text & Credentials -->
         <div class="hero-content">
+          <!-- Alarming Red Urgent Threat Alert Strip -->
+          <div class="threat-alert-strip">
+            <span class="blink-dot danger"></span>
+            <span class="threat-badge-tag">[CRITICAL ADVISORY]</span>
+            <span>LIVE ADVERSARY INTRUSION &bull; STATUS: <strong class="red-glitch-text">URGENT BREACH [CVE-2024-30078]</strong></span>
+          </div>
+
           <div class="hero-badge">
             <span class="blink-dot"></span>
             <span>CYBERSECURITY & INFORMATION SECURITY GRADUATE // ETHICAL HACKER</span>
@@ -132,25 +139,24 @@
 
           <h1 class="glitch-title">
             OFFENSIVE SECURITY &<br>
-            <span class="text-gradient">DEFENSIVE ARCHITECTURE.</span>
+            <span class="text-gradient">ADVERSARY SIMULATION.</span>
           </h1>
 
           <div class="hero-typewriter" id="heroTypewriter">
-            <span class="typewriter-text">Penetration Testing // Network Security</span>
+            <span class="typewriter-text">Penetration Testing // Exploit Development</span>
             <span class="typewriter-cursor"></span>
           </div>
 
           <p class="hero-description">
-            A cybersecurity graduate with a solid academic foundation in cryptography, protocol analysis, and computer systems. Experienced in hands-on offensive testing (web applications, Active Directory, vulnerability discovery) and defensive operations (SIEM correlation, packet inspection, incident response).
+            Cybersecurity graduate with rigorous academic grounding in cryptography, operating system internals, and network architectures. Experienced in hands-on offensive operations (Active Directory breach paths, CVE weaponization, EDR bypasses) and blue-team defense (incident response, SIEM telemetry, packet forensics).
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="cyber-btn cyber-btn-primary">
-              <span>Explore Lab Projects</span>
+            <a href="#projects" class="cyber-btn cyber-btn-red">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
               </svg>
+              <span>Explore Exploit Labs</span>
             </a>
 
             <a href="#terminal-section" class="cyber-btn cyber-btn-secondary">
@@ -161,12 +167,12 @@
               <span>Open Interactive Shell</span>
             </a>
 
-            <a href="#comms" class="cyber-btn cyber-btn-red">
+            <a href="#comms" class="cyber-btn cyber-btn-secondary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
               </svg>
-              <span>Verified Contact</span>
+              <span>Verified PGP & Comms</span>
             </a>
           </div>
 
@@ -181,55 +187,55 @@
               <div class="stat-label">TryHackMe & Active HTB</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number" style="color: var(--primary);">Security+</div>
+              <div class="stat-number" style="color: #38bdf8;">Security+</div>
               <div class="stat-label">CompTIA SY0-701 Certified</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number">4+ Audits</div>
-              <div class="stat-label">Completed Security Labs & Reports</div>
+              <div class="stat-number" style="color: var(--accent-red);">Zero-Day</div>
+              <div class="stat-label">CVE Analysis & Exploit Labs</div>
             </div>
           </div>
         </div>
 
-        <!-- Right Side: Eye-Catching Cyber Numbers & Telemetry Monitor Card -->
-        <div class="hero-stream-card">
-          <div class="stream-card-header">
-            <span>// LIVE TELEMETRY & ATTACK STREAM</span>
-            <div style="display: flex; gap: 6px; align-items: center;">
-              <span class="blink-dot"></span>
-              <span style="color: var(--accent-green); font-size: 0.68rem;">RECORDING</span>
+        <!-- Right Side: Live Hacker Exploit Console & Breach Simulation -->
+        <div class="hero-hacker-console" id="heroHackerConsole">
+          <!-- Window Header Bar -->
+          <div class="hacker-console-bar">
+            <div class="console-title-wrap">
+              <div class="console-window-dots">
+                <span class="win-dot dot-red"></span>
+                <span class="win-dot dot-yellow"></span>
+                <span class="win-dot dot-green"></span>
+              </div>
+              <span class="console-host">root@shadow-kali: ~/exploits/cve-2024-30078.py</span>
+            </div>
+            <div class="console-controls-wrap">
+              <span class="console-status-pill danger">
+                <span class="blink-dot danger"></span>
+                URGENT EXPLOIT ACTIVE
+              </span>
+              <button class="btn-console-action" id="btnRestartExploit" title="Restart Exploit Simulation">⟳ Re-inject</button>
             </div>
           </div>
 
-          <div class="stream-card-body">
-            <div class="stream-row">
-              <span class="stream-label">SESSION PROTOCOL:</span>
-              <span class="stream-val">TLS 1.3 / AES-256-GCM</span>
-            </div>
-            <div class="stream-row">
-              <span class="stream-label">PACKET FLOW RATE:</span>
-              <span class="stream-val green" id="heroPacketRate">1,842 pkts/sec</span>
-            </div>
-            <div class="stream-row">
-              <span class="stream-label">MEMORY BUFFER ADDR:</span>
-              <span class="stream-val" id="heroMemAddr">0x7FFF5FBFF8C0</span>
-            </div>
-            <div class="stream-row">
-              <span class="stream-label">FIREWALL FILTER:</span>
-              <span class="stream-val green">IPTABLES ENFORCED</span>
-            </div>
-            <div class="stream-row">
-              <span class="stream-label">HONEYPOT STATUS:</span>
-              <span class="stream-val red">ACTIVE THREAT CAPTURE</span>
-            </div>
+          <!-- Active Exploit Code & Streaming Hex Body -->
+          <div class="hacker-console-body" id="hackerConsoleBody">
+            <div class="console-line cyan-cmd">> Initializing offensive payload engine...</div>
+          </div>
 
-            <!-- Live Numbers & Terminal Stream Box -->
-            <div class="stream-code-box" id="streamCodeBox">
-              <div class="typing-stream-line">> [SCAN] Scanning 192.168.1.0/24 subnet...</div>
-              <div style="color: #64748b;">[+] Port 22/tcp OPEN [OpenSSH 9.3p1]</div>
-              <div style="color: #64748b;">[+] Port 443/tcp OPEN [HTTPS TLSv1.3]</div>
-              <div style="color: #38bdf8;">[0x4A 0x65 0x78 0x20] Hash verification: OK</div>
-              <div style="color: #34d399;" id="liveCounterLine">> Ingested 14,890 security events.</div>
+          <!-- Telemetry & Exploit Metrics HUD Footer -->
+          <div class="console-hud-footer">
+            <div class="hud-metric-badge">
+              <span>TARGET:</span>
+              <span class="hud-metric-val" id="hudTargetIp">10.10.11.42:445</span>
+            </div>
+            <div class="hud-metric-badge">
+              <span>BUFFER ADDR:</span>
+              <span class="hud-metric-val" id="hudBufferAddr">0x7FFF5FBFF8C0</span>
+            </div>
+            <div class="hud-metric-badge">
+              <span>PRIVILEGE:</span>
+              <span class="hud-metric-val red-text" id="hudPrivLevel">SYSTEM ACCESS</span>
             </div>
           </div>
         </div>

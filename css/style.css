@@ -1,7 +1,7 @@
 /* ===================================================================
-   CYBERSECURITY PORTFOLIO - LIGHT THEME WITH "TCHACH" (GRAIN) TEXTURE
-   Style: Textured Clean White/Slate, Technical Blueprint, Non-AI Look
-   Features: Retro CRT TV Static Intro, SVG Grain, Live Cyber Stream
+   CYBERSECURITY PORTFOLIO - DARK MOODY HACKER HERO & LIGHT BODY
+   Style: Dark Red-Team Hacker Hero + Pristine Textured Case Studies
+   Features: Live Exploit Terminal, Red Alerts, SVG Grain ("Tchach"), CRT TV Intro
    =================================================================== */
 
 :root {
@@ -9,23 +9,26 @@
   --bg-secondary: #f1f5f9;     /* Slate 100 - Section Background */
   --bg-card: #ffffff;          /* Pure White Surface */
   --bg-card-hover: #ffffff;
-  --bg-terminal: #0b0f19;      /* Deep Slate Terminal Box */
+  --bg-terminal: #070a13;      /* Deep Hacker Slate Terminal Box */
   
   --primary: #0284c7;          /* Cyber Blue (Sky 600) */
   --primary-hover: #0369a1;    /* Sky 700 */
-  --primary-glow: rgba(2, 132, 199, 0.15);
+  --primary-glow: rgba(2, 132, 199, 0.2);
   --primary-muted: rgba(2, 132, 199, 0.08);
   
-  --accent-green: #059669;     /* Emerald 600 - Verified / Safe */
+  --accent-green: #059669;     /* Emerald 600 - Verified / Root Access */
+  --accent-green-glow: rgba(5, 150, 105, 0.3);
   --accent-green-bg: rgba(5, 150, 105, 0.08);
   --accent-green-border: rgba(5, 150, 105, 0.25);
   
-  --accent-red: #e11d48;       /* Rose 600 - Threat / Vulnerability */
-  --accent-red-bg: rgba(225, 29, 72, 0.08);
-  --accent-red-border: rgba(225, 29, 72, 0.2);
+  --accent-red: #f43f5e;       /* Rose 600 - Red Team / Exploit / Critical Alert */
+  --accent-red-bright: #ff1e56; /* Glowing Crimson */
+  --accent-red-glow: rgba(244, 63, 94, 0.35);
+  --accent-red-bg: rgba(244, 63, 94, 0.12);
+  --accent-red-border: rgba(244, 63, 94, 0.35);
   
-  --accent-amber: #d97706;     /* Amber 600 - Warning */
-  --accent-purple: #7c3aed;    /* Violet 600 - Cryptography */
+  --accent-amber: #f59e0b;     /* Amber 600 - Warning / Notice */
+  --accent-purple: #8b5cf6;    /* Violet 600 - Cryptography */
   
   --text-main: #0f172a;        /* Slate 900 - Crisp, Readable */
   --text-secondary: #334155;   /* Slate 700 */
@@ -75,6 +78,21 @@ body {
   position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
 }
 
 /* ===================================================================
@@ -131,12 +149,12 @@ body {
   text-align: center;
   font-family: var(--font-mono);
   color: #f1f5f9;
-  background: rgba(0, 0, 0, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(244, 63, 94, 0.3);
   padding: 16px 28px;
   border-radius: var(--radius-sm);
   backdrop-filter: blur(8px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(244, 63, 94, 0.15);
 }
 
 .tv-hud-badge {
@@ -144,22 +162,23 @@ body {
   align-items: center;
   gap: 8px;
   font-size: 0.78rem;
-  color: #38bdf8;
+  color: var(--accent-red);
   letter-spacing: 0.1em;
   margin-bottom: 6px;
+  font-weight: 600;
 }
 
 .tv-blink-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #ef4444;
-  animation: tv-dot-blink 0.6s infinite alternate;
+  background-color: var(--accent-red);
+  animation: tv-dot-blink 0.5s infinite alternate;
 }
 
 @keyframes tv-dot-blink {
   from { opacity: 0.2; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1.1); box-shadow: 0 0 8px #ef4444; }
+  to { opacity: 1; transform: scale(1.1); box-shadow: 0 0 10px var(--accent-red); }
 }
 
 .tv-hud-title {
@@ -196,7 +215,7 @@ body {
   background-repeat: repeat;
 }
 
-/* Subtle Technical Dot Grid */
+/* Subtle Technical Dot Grid for Lower Page */
 .ambient-grid {
   position: fixed;
   inset: 0;
@@ -209,33 +228,33 @@ body {
 /* Layout Container */
 .container {
   width: 92%;
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
 
-/* Header & Top Bar */
+/* Header & Top Bar (Dark/Sleek Tactical Bar) */
 .cyber-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(7, 10, 19, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: all var(--transition-fast);
 }
 
 .hud-top-bar {
-  background: #f1f5f9;
-  border-bottom: 1px solid var(--border-subtle);
+  background: #04060c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   padding: 6px 0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: var(--text-dim);
 }
 
 .hud-top-content {
@@ -261,18 +280,24 @@ body {
   height: 7px;
   border-radius: 50%;
   background-color: var(--accent-green);
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+  box-shadow: 0 0 8px var(--accent-green);
   display: inline-block;
 }
 
 .blink-dot.warning {
   background-color: var(--accent-amber);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+  box-shadow: 0 0 8px var(--accent-amber);
 }
 
 .blink-dot.danger {
   background-color: var(--accent-red);
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+  box-shadow: 0 0 8px var(--accent-red);
+  animation: pulse-danger 1.2s infinite alternate;
+}
+
+@keyframes pulse-danger {
+  from { opacity: 0.4; }
+  to { opacity: 1; box-shadow: 0 0 12px var(--accent-red); }
 }
 
 .hud-controls {
@@ -282,33 +307,31 @@ body {
 }
 
 .hud-toggle-btn {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   padding: 3px 10px;
   cursor: pointer;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
-  box-shadow: var(--shadow-sm);
 }
 
 .hud-toggle-btn:hover {
-  background: var(--bg-main);
-  border-color: var(--border-medium);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .hud-toggle-btn.active {
-  background: var(--primary-muted);
-  color: var(--primary);
-  border-color: var(--primary);
+  background: var(--accent-red-bg);
+  color: var(--accent-red);
+  border-color: var(--accent-red);
 }
 
 /* Nav Main Bar */
 .nav-main {
-  padding: 14px 0;
+  padding: 13px 0;
 }
 
 .nav-container {
@@ -322,7 +345,7 @@ body {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: var(--text-main);
+  color: #ffffff;
 }
 
 .logo-icon {
@@ -332,15 +355,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--primary-muted);
-  border: 1px solid rgba(2, 132, 199, 0.25);
-  color: var(--primary);
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: var(--accent-red);
   transition: all var(--transition-fast);
 }
 
 .brand-logo:hover .logo-icon {
-  background: var(--primary);
+  background: var(--accent-red);
   color: #ffffff;
+  box-shadow: 0 0 14px var(--accent-red-glow);
 }
 
 .logo-text {
@@ -348,11 +372,11 @@ body {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--text-main);
+  color: #ffffff;
 }
 
 .logo-text span {
-  color: var(--primary);
+  color: var(--accent-red);
 }
 
 .logo-sub {
@@ -372,24 +396,25 @@ body {
 }
 
 .nav-link {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   text-decoration: none;
-  color: var(--text-muted);
+  color: #94a3b8;
   transition: color var(--transition-fast);
   padding: 4px 0;
 }
 
 .nav-link:hover, .nav-link.active {
-  color: var(--primary);
+  color: #ffffff;
 }
 
 .btn-terminal-quick {
-  background: #0f172a;
-  border: 1px solid #0f172a;
-  color: #ffffff;
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  font-weight: 600;
   padding: 6px 14px;
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -397,19 +422,20 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
 }
 
 .btn-terminal-quick:hover {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 0 18px var(--accent-red-glow);
 }
 
 .mobile-toggle {
   display: none;
   background: transparent;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
   font-size: 1.25rem;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
@@ -417,19 +443,21 @@ body {
 }
 
 /* ===================================================================
-   HERO SECTION WITH CYBER NUMBERS & VIDEO STREAM ENGINE
+   DARK MOODY HACKER HERO SECTION (RED ALERTS & STREAMING CODE)
    =================================================================== */
 .hero-section {
   position: relative;
-  min-height: 94vh;
+  min-height: 96vh;
   display: flex;
   align-items: center;
-  padding: 135px 0 85px 0;
+  padding: 140px 0 90px 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border-bottom: 1px solid var(--border-subtle);
+  background: #050811; /* Dark Moody Cyberpunk / SOC Command Center */
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Video Background Layer */
 .hero-video-wrap {
   position: absolute;
   inset: 0;
@@ -443,10 +471,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.35;
-  filter: contrast(1.1) brightness(0.9);
+  opacity: 0.38;
+  filter: contrast(1.2) brightness(0.7) hue-rotate(330deg);
 }
 
+/* Dynamic Cyber Canvas with Red/Cyan Streams */
 #cyberCanvas {
   position: absolute;
   inset: 0;
@@ -456,14 +485,15 @@ body {
   pointer-events: auto;
 }
 
+/* Dark Ambient Grid & Red Glitch Vignette */
 .hero-architectural-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
-  background-size: 55px 55px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
   z-index: 1;
 }
 
@@ -471,18 +501,36 @@ body {
   position: absolute;
   top: 15%;
   right: 5%;
-  width: 500px;
-  height: 500px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, rgba(5, 150, 105, 0.05) 50%, transparent 70%);
-  filter: blur(40px);
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, rgba(6, 182, 212, 0.06) 50%, transparent 70%);
+  filter: blur(50px);
   pointer-events: none;
   z-index: 1;
 }
 
+/* Red Emergency Threat Warning Strip */
+.threat-alert-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #ff4d6d;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+}
+
+/* Split Hero: Left Text Narrative & Right Live Hacker Terminal */
 .hero-split-container {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 40px;
   align-items: center;
   position: relative;
@@ -500,34 +548,19 @@ body {
   z-index: 3;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 16px;
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: 9999px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-green);
-  margin-bottom: 22px;
-  box-shadow: var(--shadow-sm);
-  font-weight: 500;
-}
-
 .glitch-title {
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   font-weight: 800;
   line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--text-main);
+  letter-spacing: -0.025em;
+  color: #ffffff;
   margin-bottom: 18px;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #ffffff 30%, #f43f5e 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -535,8 +568,8 @@ body {
 .hero-typewriter {
   font-family: var(--font-mono);
   font-size: clamp(1rem, 1.6vw, 1.3rem);
-  color: var(--primary);
-  margin-bottom: 20px;
+  color: #38bdf8;
+  margin-bottom: 22px;
   min-height: 2rem;
   display: flex;
   align-items: center;
@@ -548,7 +581,7 @@ body {
   display: inline-block;
   width: 8px;
   height: 1.15em;
-  background-color: var(--primary);
+  background-color: var(--accent-red);
   animation: cursor-blink 0.9s infinite;
   vertical-align: middle;
 }
@@ -560,7 +593,7 @@ body {
 
 .hero-description {
   font-size: 1.05rem;
-  color: var(--text-secondary);
+  color: #94a3b8;
   max-width: 620px;
   margin-bottom: 34px;
   line-height: 1.75;
@@ -571,81 +604,204 @@ body {
   flex-wrap: wrap;
   gap: 14px;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 38px;
 }
 
-/* Right Side: Live Cyber Numbers Monitor Card */
-.hero-stream-card {
-  background: #0b0f19;
-  border: 1px solid #1e293b;
+/* ===================================================================
+   LIVE HACKER EXPLOIT CONSOLE (IN THE HERO SECTION)
+   Simulates active code injection, bypasses & red alerts!
+   =================================================================== */
+.hero-hacker-console {
+  background: #060913;
+  border: 1px solid rgba(244, 63, 94, 0.45);
   border-radius: var(--radius-lg);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(244, 63, 94, 0.2);
   overflow: hidden;
   font-family: var(--font-mono);
   position: relative;
+  transition: border-color var(--transition-fast);
 }
 
-.stream-card-header {
-  background: #111827;
-  padding: 10px 16px;
+.hero-hacker-console:hover {
+  border-color: rgba(244, 63, 94, 0.7);
+}
+
+.hacker-console-bar {
+  background: #0d1222;
+  padding: 11px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(244, 63, 94, 0.25);
   font-size: 0.74rem;
   color: #94a3b8;
 }
 
-.stream-card-body {
-  padding: 18px;
-  font-size: 0.8rem;
-  color: #e2e8f0;
-  line-height: 1.7;
-}
-
-.stream-row {
+.console-title-wrap {
   display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+  align-items: center;
+  gap: 12px;
 }
 
-.stream-label {
-  color: #64748b;
+.console-window-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
 }
 
-.stream-val {
+.win-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background: #ff5f56; box-shadow: 0 0 6px rgba(255, 95, 86, 0.6); }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.console-host {
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.console-controls-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.console-status-pill {
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid var(--accent-red);
+  color: #ff4d6d;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
+}
+
+.btn-console-action {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #ff4d6d;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-console-action:hover {
+  background: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--accent-red-glow);
+}
+
+.hacker-console-body {
+  padding: 18px;
+  height: 310px;
+  overflow-y: auto;
+  font-size: 0.78rem;
+  color: #d1d5db;
+  line-height: 1.65;
+  background: #050811;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.hacker-console-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hacker-console-body::-webkit-scrollbar-thumb {
+  background: rgba(244, 63, 94, 0.3);
+  border-radius: 3px;
+}
+
+.console-line {
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.console-line.red-urgent {
+  color: #ff1e56;
+  font-weight: 700;
+  background: rgba(255, 30, 86, 0.14);
+  padding: 4px 8px;
+  border-left: 3px solid #ff1e56;
+  box-shadow: 0 0 12px rgba(255, 30, 86, 0.15);
+  animation: pulse-danger 1.5s infinite alternate;
+}
+
+.console-line.green-success {
+  color: #10b981;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+.console-line.cyan-cmd {
   color: #38bdf8;
   font-weight: 600;
 }
 
-.stream-val.green {
-  color: #34d399;
+.console-line.amber-warn {
+  color: #f59e0b;
 }
 
-.stream-val.red {
-  color: #f87171;
-}
-
-.stream-code-box {
-  background: #070a12;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  margin-top: 12px;
+.console-hud-footer {
+  background: #0a0e1c;
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 0.72rem;
-  color: #94a3b8;
-  height: 105px;
-  overflow: hidden;
-  position: relative;
+  color: #64748b;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-.typing-stream-line {
+.hud-metric-badge {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hud-metric-val {
   color: #38bdf8;
-  white-space: nowrap;
+  font-weight: 700;
 }
 
-/* Modern Human Buttons */
+.hud-metric-val.red-text {
+  color: #ff1e56;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 30, 86, 0.5);
+}
+
+.threat-badge-tag {
+  background: #ff1e56;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+}
+
+.red-glitch-text {
+  color: #ff1e56;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 30, 86, 0.7);
+}
+
+/* Modern Dark Hero Buttons */
 .cyber-btn {
   display: inline-flex;
   align-items: center;
@@ -662,6 +818,32 @@ body {
   border: 1px solid transparent;
 }
 
+.cyber-btn-red {
+  background: var(--accent-red);
+  color: #ffffff;
+  box-shadow: 0 4px 18px var(--accent-red-glow);
+  border-color: var(--accent-red);
+}
+
+.cyber-btn-red:hover {
+  background: #ff1e56;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 30, 86, 0.5);
+}
+
+.cyber-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.cyber-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
+
 .cyber-btn-primary {
   background: #0284c7;
   color: #ffffff;
@@ -671,73 +853,51 @@ body {
 .cyber-btn-primary:hover {
   background: #0369a1;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
 }
 
-.cyber-btn-secondary {
-  background: #ffffff;
-  color: var(--text-main);
-  border-color: var(--border-medium);
-  box-shadow: var(--shadow-sm);
-}
-
-.cyber-btn-secondary:hover {
-  background: var(--bg-secondary);
-  border-color: var(--text-muted);
-  transform: translateY(-1px);
-}
-
-.cyber-btn-red {
-  background: var(--accent-red-bg);
-  color: var(--accent-red);
-  border-color: var(--accent-red-border);
-}
-
-.cyber-btn-red:hover {
-  background: var(--accent-red);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-/* Professional Stats Grid */
+/* Hero Stats Grid (Dark/Tactical) */
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 14px;
   padding-top: 24px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.stat-card {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
+.stat-card-dark {
+  background: rgba(11, 15, 29, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 14px 18px;
   border-radius: var(--radius-md);
   position: relative;
-  box-shadow: var(--shadow-card);
   transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
 }
 
-.stat-card:hover {
-  border-color: var(--border-medium);
+.stat-card-dark:hover {
+  border-color: var(--accent-red);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
-.stat-number {
+.stat-number-dark {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 800;
-  color: var(--text-main);
+  color: #ffffff;
   letter-spacing: -0.02em;
 }
 
-.stat-label {
-  font-size: 0.76rem;
-  color: var(--text-muted);
+.stat-label-dark {
+  font-size: 0.75rem;
+  color: #94a3b8;
   margin-top: 3px;
   font-weight: 500;
 }
+
+/* ===================================================================
+   BELOW HERO: CLEAN TEXTURED SECTIONS WITH TCHACH GRAIN
+   =================================================================== */
 
 /* Real-Time Telemetry Bar */
 .soc-telemetry-section {
@@ -818,7 +978,7 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(2, 132, 199, 0.4);
+  border: 1px solid rgba(244, 63, 94, 0.4);
   position: relative;
   display: flex;
   align-items: center;
@@ -833,7 +993,7 @@ body {
   height: 50%;
   top: 0;
   left: 0;
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.6) 0%, transparent 80%);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.7) 0%, transparent 80%);
   transform-origin: bottom right;
   animation: radar-sweep 2.8s infinite linear;
 }
@@ -870,12 +1030,12 @@ body {
 .section-subtitle {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--primary);
+  color: var(--accent-red);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   display: block;
   margin-bottom: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .section-title {
@@ -930,12 +1090,12 @@ body {
   width: 58px;
   height: 58px;
   border-radius: var(--radius-md);
-  background: var(--primary-muted);
+  background: var(--accent-red-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary);
-  border: 1px solid rgba(2, 132, 199, 0.2);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red-border);
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1.1rem;
@@ -950,7 +1110,7 @@ body {
 .profile-role {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--accent-green);
+  color: var(--accent-red);
   font-weight: 600;
 }
 
@@ -1037,7 +1197,7 @@ body {
   line-height: 1.6;
 }
 
-/* Interactive Terminal (High-Contrast Slate Dark Box) */
+/* Interactive Terminal Section (Dark High-Contrast Box) */
 .terminal-wrapper {
   background: var(--bg-terminal);
   border: 1px solid #1e293b;
@@ -1140,7 +1300,7 @@ body {
   transition: all var(--transition-fast);
 }
 .hint-cmd:hover {
-  background: var(--primary);
+  background: var(--accent-red);
   color: #ffffff;
 }
 
@@ -1166,11 +1326,10 @@ body {
 }
 
 .skill-tab-btn:hover, .skill-tab-btn.active {
-  background: var(--primary);
+  background: #0f172a;
   color: #ffffff;
-  border-color: var(--primary);
+  border-color: #0f172a;
   font-weight: 600;
-  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
 }
 
 .skills-grid {
@@ -1210,7 +1369,7 @@ body {
 .skill-level-badge {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--accent-green);
+  color: var(--accent-red);
   font-weight: 600;
 }
 
@@ -1242,7 +1401,7 @@ body {
 
 .progress-fill {
   height: 100%;
-  background: var(--primary);
+  background: var(--accent-red);
   border-radius: 3px;
 }
 
@@ -1268,9 +1427,9 @@ body {
 }
 
 .filter-btn:hover, .filter-btn.active {
-  background: #0f172a;
+  background: var(--accent-red);
   color: #ffffff;
-  border-color: #0f172a;
+  border-color: var(--accent-red);
 }
 
 .projects-grid {
@@ -1420,9 +1579,9 @@ body {
 }
 
 .btn-case-study:hover {
-  background: var(--primary);
+  background: var(--accent-red);
   color: #ffffff;
-  border-color: var(--primary);
+  border-color: var(--accent-red);
 }
 
 /* Certifications */
@@ -1539,7 +1698,7 @@ body {
 
 .ctf-rank {
   font-size: 0.82rem;
-  color: var(--primary);
+  color: var(--accent-red);
   font-weight: 600;
 }
 
@@ -1607,9 +1766,9 @@ body {
 }
 
 .comm-channel-item:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--primary-muted);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  background: var(--accent-red-bg);
 }
 
 .pgp-block {
@@ -1632,7 +1791,7 @@ body {
 .btn-copy-pgp {
   background: transparent;
   border: none;
-  color: #38bdf8;
+  color: var(--accent-red);
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -1683,8 +1842,8 @@ body {
 }
 
 .cyber-input:focus, .cyber-textarea:focus {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
 }
 
 .cyber-textarea {
@@ -1697,7 +1856,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(8px);
   display: none;
   align-items: center;
@@ -1746,11 +1905,11 @@ body {
 
 /* Footer */
 .cyber-footer {
-  background: #ffffff;
-  border-top: 1px solid var(--border-subtle);
+  background: #060913;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 28px 0;
   font-size: 0.82rem;
-  color: var(--text-muted);
   position: relative;
   z-index: 3;
 }
@@ -1775,11 +1934,11 @@ body {
     top: 100%;
     left: 0;
     right: 0;
-    background: #ffffff;
-    border-bottom: 1px solid var(--border-subtle);
+    background: #090d16;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding: 20px;
     gap: 16px;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
   }
   .mobile-toggle {
     display: block;
